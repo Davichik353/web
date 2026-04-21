@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АкваМастер — Сантехника на дом в Ташкенте</title>
+<meta name="description" content="Профессиональный сантехник на дом. Выезд от 30 минут. Работаем 24/7. Гарантия на все работы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://api-maps.yandex.ru/2.1/?apikey=9068671e-c723-42c5-b14f-7f5de57aac07&lang=ru_RU" type="text/javascript"></script>
+<style>
+:root{
+  --bg:#080c10;--s1:#0e1520;--s2:#141d2b;--s3:#1a2538;
+  --b:rgba(255,255,255,0.07);--bh:rgba(0,200,255,0.3);
+  --a:#00c8ff;--a2:#0077ff;--ag:linear-gradient(135deg,#0077ff,#00c8ff);
+  --t:#f0f6ff;--m:rgba(240,246,255,0.45);--m2:rgba(240,246,255,0.25);
+  --ok:#00e5a0;--err:#ff4f6a;--warn:#ffb800;
+  --r1:10px;--r2:16px;--r3:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--t);font-family:'Manrope',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.o1{width:min(700px,90vw);height:min(700px,90vw);background:radial-gradient(circle,rgba(0,119,255,.18) 0%,transparent 70%);top:-20%;right:-15%;animation:fo 11s ease-in-out infinite}
+.o2{width:min(500px,70vw);height:min(500px,70vw);background:radial-gradient(circle,rgba(0,200,255,.12) 0%,transparent 70%);bottom:5%;left:-10%;animation:fo 13s ease-in-out infinite reverse}
+.o3{width:min(350px,55vw);height:min(350px,55vw);background:radial-gradient(circle,rgba(0,229,160,.08) 0%,transparent 70%);top:45%;left:40%;animation:fo 9s ease-in-out infinite 3s}
+@keyframes fo{0%,100%{transform:translate(0,0)}33%{transform:translate(-20px,25px)}66%{transform:translate(15px,-18px)}}
+
+/* LAYOUT */
+.page{position:relative;z-index:1}
+
+/* STICKY NAV */
+.topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,12,16,.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--b);
+  padding:0 clamp(16px,4vw,48px);
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+  animation:slideD .5s cubic-bezier(.22,1,.36,1) both;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-icon{width:36px;height:36px;border-radius:9px;background:var(--ag);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0,200,255,.3)}
+.nav-icon svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav-brand{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;background:linear-gradient(90deg,#fff 20%,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+.nav-links a{font-size:13px;font-weight:500;color:var(--m);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--t)}
+@media(max-width:640px){.nav-links{display:none}}
+.nav-pill{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ok);background:rgba(0,229,160,.09);border:1px solid rgba(0,229,160,.2);border-radius:30px;padding:6px 14px}
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SECTIONS */
+section{padding:clamp(60px,10vw,100px) clamp(16px,5vw,80px)}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--a);border:1px solid rgba(0,200,255,.22);background:rgba(0,200,255,.06);border-radius:30px;padding:5px 14px;margin-bottom:16px}
+.sec-dot{width:5px;height:5px;border-radius:50%;background:var(--a)}
+.sec-title{font-family:'Unbounded',sans-serif;font-size:clamp(26px,5vw,48px);font-weight:900;line-height:1.08;letter-spacing:-.025em;margin-bottom:clamp(14px,2vw,20px)}
+.sec-title .g{background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sec-sub{font-size:clamp(14px,1.8vw,17px);color:var(--m);line-height:1.75;max-width:560px}
+
+/* ── HERO ───────────────────── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:clamp(80px,12vw,120px) clamp(16px,5vw,80px) clamp(60px,8vw,80px);
+}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:48px;width:100%;max-width:1200px;margin:0 auto}
+@media(min-width:900px){.hero-inner{grid-template-columns:1fr 1fr;align-items:center}}
+.hero-left{animation:fadeU .8s cubic-bezier(.22,1,.36,1) .1s both}
+.hero-h{font-family:'Unbounded',sans-serif;font-size:clamp(32px,6vw,64px);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:clamp(16px,2.5vw,24px)}
+.hero-h .g{background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-p{font-size:clamp(15px,2vw,18px);color:var(--m);line-height:1.75;margin-bottom:clamp(28px,4vw,40px);max-width:480px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(32px,5vw,48px)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;background:var(--ag);border:none;border-radius:var(--r2);color:#fff;font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 8px 32px rgba(0,119,255,.32);transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transition:left .55s}
+.btn-primary:hover::before{left:100%}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,200,255,.38)}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;background:transparent;border:1px solid var(--b);border-radius:var(--r2);color:var(--t);font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-secondary:hover{border-color:var(--bh);background:rgba(0,200,255,.06)}
+.hero-stats{display:flex;gap:0;background:var(--s1);border:1px solid var(--b);border-radius:var(--r2);overflow:hidden}
+.hstat{flex:1;padding:clamp(14px,2vw,20px);text-align:center}
+.hstat+.hstat{border-left:1px solid var(--b)}
+.hstat-n{font-family:'Unbounded',sans-serif;font-size:clamp(18px,3vw,26px);font-weight:900;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:4px}
+.hstat-l{font-size:clamp(10px,1.4vw,12px);color:var(--m);font-weight:500}
+
+/* HERO RIGHT: PHONE MOCKUP */
+.hero-right{display:flex;justify-content:center;animation:fadeU .8s cubic-bezier(.22,1,.36,1) .25s both}
+.phone-frame{
+  width:clamp(260px,35vw,320px);
+  background:var(--s1);border:1px solid var(--b);
+  border-radius:40px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.1);
+  position:relative;
+}
+.phone-notch{width:100px;height:28px;background:var(--bg);border-radius:0 0 18px 18px;margin:0 auto}
+.phone-screen{padding:20px 16px 24px}
+.phone-card{background:var(--s2);border:1px solid var(--b);border-radius:var(--r2);padding:16px;margin-bottom:10px}
+.pc-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:8px}
+.pc-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--b)}
+.pc-row:last-child{border-bottom:none}
+.pc-ico{font-size:14px;width:20px;text-align:center}
+.pc-val{font-size:12px;font-weight:500;color:var(--t)}
+.pc-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--ok);background:rgba(0,229,160,.1);border-radius:20px;padding:3px 9px;margin-top:8px}
+.pc-status-dot{width:5px;height:5px;border-radius:50%;background:var(--ok)}
+.phone-map-mock{border-radius:var(--r1);overflow:hidden;height:110px;margin-bottom:10px;position:relative;background:#0a1628}
+.phone-map-mock svg{width:100%;height:100%}
+.phone-pin{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);animation:pinB 2s ease-in-out infinite}
+@keyframes pinB{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-60%)}}
+.phone-btn{width:100%;padding:11px;background:var(--ag);border:none;border-radius:var(--r1);color:#fff;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;text-align:center}
+.phone-glow{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:radial-gradient(ellipse,rgba(0,200,255,.2) 0%,transparent 70%);pointer-events:none}
+
+/* ── SERVICES SECTION ───── */
+#services{background:var(--s1);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.services-wrap{max-width:1200px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.svc-item{
+  background:var(--s2);border:1px solid var(--b);border-radius:var(--r2);
+  padding:clamp(18px,2.5vw,24px);cursor:pointer;text-align:left;
+  position:relative;overflow:hidden;
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+}
+.svc-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,200,255,.08),rgba(0,119,255,.06));opacity:0;transition:opacity .25s}
+.svc-item:hover{border-color:rgba(0,200,255,.3);transform:translateY(-3px)}
+.svc-item:hover::before{opacity:1}
+.svc-item.sel{border-color:rgba(0,200,255,.55);background:rgba(0,200,255,.05);box-shadow:0 0 0 1px rgba(0,200,255,.18),0 8px 28px rgba(0,200,255,.12)}
+.svc-item.sel::before{opacity:1}
+.svc-ck{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--a);display:none;align-items:center;justify-content:center}
+.svc-item.sel .svc-ck{display:flex}
+.svc-ck svg{width:10px;height:10px;stroke:#000;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.svc-em{font-size:clamp(24px,4vw,32px);display:block;margin-bottom:10px;position:relative;z-index:1}
+.svc-nm{font-size:clamp(13px,1.8vw,15px);font-weight:700;color:var(--t);margin-bottom:4px;position:relative;z-index:1}
+.svc-ds{font-size:clamp(11px,1.4vw,12px);color:var(--m);line-height:1.5;position:relative;z-index:1}
+/* price tag */
+.svc-price{display:inline-block;margin-top:8px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;color:var(--a);background:rgba(0,200,255,.1);border-radius:20px;padding:3px 10px;position:relative;z-index:1}
+
+/* ── CALCULATOR ─────────────── */
+#calculator{max-width:1200px;margin:0 auto}
+.calc-wrap{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:800px){.calc-wrap{grid-template-columns:1fr 360px}}
+.calc-left,.calc-right{background:var(--s1);border:1px solid var(--b);border-radius:var(--r3);padding:clamp(24px,3.5vw,36px);position:relative;overflow:hidden}
+.calc-left::after,.calc-right::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,.35),transparent)}
+.calc-section-title{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:18px}
+.urgency-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.urg-btn{padding:9px 16px;background:var(--s2);border:1px solid var(--b);border-radius:var(--r1);color:var(--m);font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.urg-btn:hover{border-color:var(--bh);color:var(--t)}
+.urg-btn.active{background:rgba(0,200,255,.1);border-color:rgba(0,200,255,.5);color:var(--a)}
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.extra-toggle{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b);border-radius:var(--r1);padding:10px 12px;cursor:pointer;transition:all .2s}
+.extra-toggle:hover{border-color:var(--bh)}
+.extra-toggle.on{border-color:rgba(0,200,255,.4);background:rgba(0,200,255,.06)}
+.extra-cb{width:16px;height:16px;border-radius:4px;border:1px solid var(--b);background:var(--s1);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.extra-toggle.on .extra-cb{background:var(--a);border-color:var(--a)}
+.extra-cb svg{width:9px;height:9px;stroke:#000;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;display:none}
+.extra-toggle.on .extra-cb svg{display:block}
+.extra-label{font-size:12px;font-weight:500;color:var(--m)}
+.extra-toggle.on .extra-label{color:var(--t)}
+/* price display */
+.price-display{text-align:center;padding:clamp(20px,3vw,32px) 0}
+.price-from{font-size:12px;color:var(--m);font-weight:500;margin-bottom:4px;letter-spacing:.05em}
+.price-amount{font-family:'Unbounded',sans-serif;font-size:clamp(36px,6vw,52px);font-weight:900;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:4px}
+.price-unit{font-size:13px;color:var(--m)}
+.price-divider{height:1px;background:var(--b);margin:20px 0}
+.price-breakdown{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.pb-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.pb-label{color:var(--m);font-weight:500}
+.pb-val{font-weight:700;color:var(--t)}
+.pb-val.accent{color:var(--a)}
+.pb-val.green{color:var(--ok)}
+
+/* ── MASTERS ─────────────── */
+#masters{max-width:1200px;margin:0 auto}
+.masters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.master-card{background:var(--s1);border:1px solid var(--b);border-radius:var(--r3);padding:24px;text-align:center;transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.master-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,200,255,.06),transparent);opacity:0;transition:opacity .3s}
+.master-card:hover{transform:translateY(-4px);border-color:rgba(0,200,255,.25);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.master-card:hover::before{opacity:1}
+.master-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;color:#fff;position:relative}
+.master-avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;background:var(--ag) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude}
+.master-name{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.master-spec{font-size:12px;color:var(--m);margin-bottom:12px;font-weight:500}
+.master-rating{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:10px}
+.stars{color:var(--warn);font-size:13px}
+.rating-num{font-size:13px;font-weight:700;color:var(--t)}
+.master-stats{display:flex;justify-content:center;gap:16px}
+.mstat{text-align:center}
+.mstat-n{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mstat-l{font-size:10px;color:var(--m);font-weight:500}
+.master-badge{position:absolute;top:16px;right:16px;background:rgba(0,229,160,.12);border:1px solid rgba(0,229,160,.25);border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700;color:var(--ok)}
+
+/* ── REVIEWS ─────────────── */
+#reviews{background:var(--s1);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.reviews-wrap{max-width:1200px;margin:0 auto}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.review-card{background:var(--s2);border:1px solid var(--b);border-radius:var(--r2);padding:clamp(18px,2.5vw,24px);transition:all .3s}
+.review-card:hover{border-color:rgba(0,200,255,.2);transform:translateY(-2px)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.review-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.review-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.review-date{font-size:11px;color:var(--m)}
+.review-stars{color:var(--warn);font-size:13px;margin-bottom:10px}
+.review-text{font-size:13px;color:var(--m);line-height:1.7}
+.review-svc{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:11px;font-weight:600;color:var(--m2);background:var(--s1);border-radius:20px;padding:4px 10px}
+
+/* ── ORDER SECTION ────────── */
+#order{max-width:1100px;margin:0 auto}
+.order-wrap{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.order-wrap{grid-template-columns:1fr 380px}}
+
+.order-form{display:flex;flex-direction:column;gap:16px}
+.form-card{background:var(--s1);border:1px solid var(--b);border-radius:var(--r3);padding:clamp(20px,3vw,28px);position:relative;overflow:hidden}
+.form-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,.35),transparent)}
+.card-hd{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:18px}
+.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+.fl{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--m);margin-bottom:7px}
+.iw{position:relative}
+.iico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:rgba(240,246,255,.25);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .2s}
+.fi{width:100%;padding:13px 13px 13px 42px;background:var(--s2);border:1px solid var(--b);border-radius:var(--r1);color:var(--t);font-family:'Manrope',sans-serif;font-size:15px;outline:none;transition:all .25s;-webkit-appearance:none}
+.fi::placeholder{color:rgba(240,246,255,.18)}
+.fi:focus{border-color:rgba(0,200,255,.5);background:rgba(0,200,255,.03);box-shadow:0 0 0 3px rgba(0,200,255,.1)}
+.fi:focus~.iico{stroke:var(--a)}
+
+/* MAP */
+.map-wrap{border-radius:var(--r2);overflow:hidden;border:1px solid var(--b);height:clamp(180px,30vw,240px);margin-bottom:14px;position:relative;transition:border-color .3s}
+.map-wrap:hover{border-color:var(--bh)}
+#ymap2{width:100%;height:100%}
+.map-over{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,12,16,.15) 0%,transparent 30%);pointer-events:none;z-index:1}
+.map-hint-tag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;background:rgba(8,12,16,.85);border:1px solid var(--b);backdrop-filter:blur(12px);border-radius:9px;padding:5px 13px;font-size:11px;font-weight:500;color:var(--m);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .4s}
+.map-hint-tag.gone{opacity:0}
+.map-ld{position:absolute;inset:0;z-index:3;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .5s}
+.map-ld.gone{opacity:0;pointer-events:none}
+.spin{width:32px;height:32px;border-radius:50%;border:2px solid var(--b);border-top-color:var(--a);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.map-ld-t{font-size:12px;color:var(--m)}
+.addr-ok{display:none;align-items:center;gap:7px;background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.18);border-radius:9px;padding:7px 12px;margin-top:10px;font-size:12px;color:var(--ok);font-weight:500}
+.addr-ok.show{display:flex}
+.addr-ok svg{width:12px;height:12px;stroke:var(--ok);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* textarea */
+.fta{width:100%;background:var(--s2);border:1px solid var(--b);border-radius:var(--r1);padding:13px 14px;color:var(--t);font-family:'Manrope',sans-serif;font-size:14px;outline:none;resize:none;min-height:80px;transition:all .25s;-webkit-appearance:none}
+.fta::placeholder{color:rgba(240,246,255,.18)}
+.fta:focus{border-color:rgba(0,200,255,.5);box-shadow:0 0 0 3px rgba(0,200,255,.1)}
+.fta-wrap{display:none;margin-top:12px}.fta-wrap.show{display:block}
+
+/* ORDER SIDEBAR */
+.order-sidebar{display:flex;flex-direction:column;gap:16px}
+.sidebar-card{background:var(--s1);border:1px solid var(--b);border-radius:var(--r3);padding:clamp(20px,3vw,28px);position:relative;overflow:hidden}
+.sidebar-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,.3),transparent)}
+.progress-steps{display:flex;align-items:center}
+.pstep{display:flex;align-items:center;flex:1}
+.pnum{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;background:var(--s2);border:1px solid var(--b);color:var(--m);transition:all .4s cubic-bezier(.22,1,.36,1)}
+.pnum.act{background:var(--ag);border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(0,200,255,.35)}
+.pnum.dn{background:rgba(0,229,160,.15);border-color:rgba(0,229,160,.28);color:var(--ok)}
+.plbl{font-size:10px;color:var(--m);margin-left:6px;font-weight:500;white-space:nowrap}
+@media(max-width:400px){.plbl{display:none}}
+.pline{flex:1;height:1px;margin:0 6px;background:var(--b);transition:background .4s}
+.pline.dn{background:linear-gradient(90deg,var(--ok),rgba(0,229,160,.2))}
+.pline.act{background:linear-gradient(90deg,var(--a),var(--b))}
+
+.hotline-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(0,119,255,.16),rgba(0,200,255,.08));border:1px solid rgba(0,200,255,.2);border-radius:var(--r2);padding:16px 18px;text-decoration:none;transition:all .3s}
+.hotline-box:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,200,255,.12);border-color:rgba(0,200,255,.38)}
+.hl2-l{display:flex;align-items:center;gap:11px}
+.hl2-ico{width:40px;height:40px;border-radius:12px;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hl2-ico svg{width:17px;height:17px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hl2-tag{font-size:10px;color:var(--m);margin-bottom:2px}
+.hl2-num{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:#fff}
+.hl2-btn{background:var(--ag);border:none;border-radius:10px;padding:9px 15px;color:#fff;font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .25s;white-space:nowrap;position:relative;z-index:1}
+.hl2-btn:hover{transform:scale(1.05)}
+
+/* SUBMIT */
+.sub-btn{width:100%;padding:clamp(14px,2.5vw,18px) 24px;background:var(--ag);border:none;border-radius:var(--r2);color:#fff;font-family:'Unbounded',sans-serif;font-size:clamp(13px,1.8vw,15px);font-weight:700;letter-spacing:.03em;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(0,119,255,.3);transition:all .3s cubic-bezier(.22,1,.36,1)}
+.sub-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:left .55s}
+.sub-btn:hover::before{left:100%}
+.sub-btn:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,200,255,.36)}
+.sub-btn:active{transform:translateY(-1px)}
+.sbi{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:1}
+.sbar{transition:transform .3s;display:inline-block}
+.sub-btn:hover .sbar{transform:translateX(5px)}
+
+/* ── SUCCESS ──────────────── */
+#success{display:none;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative;z-index:1}
+#success.show{display:flex;flex-direction:column}
+.suc-icon{width:clamp(80px,14vw,100px);height:clamp(80px,14vw,100px);border-radius:50%;background:radial-gradient(circle,rgba(0,229,160,.18),rgba(0,229,160,.04));border:1px solid rgba(0,229,160,.28);margin:0 auto clamp(20px,4vw,32px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(0,229,160,.18);animation:pop .5s cubic-bezier(.34,1.56,.64,1) .1s both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.suc-icon svg{width:clamp(36px,7vw,48px);height:clamp(36px,7vw,48px);stroke:var(--ok);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.suc-h{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(26px,5vw,42px);margin-bottom:12px;background:linear-gradient(135deg,#fff 30%,var(--ok));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.suc-p{font-size:clamp(14px,2vw,16px);color:var(--m);line-height:1.7;margin-bottom:clamp(24px,4vw,36px);max-width:400px;margin-left:auto;margin-right:auto}
+.suc-summary{background:var(--s1);border:1px solid var(--b);border-radius:var(--r2);padding:20px 24px;margin-bottom:24px;text-align:left;max-width:420px;width:100%}
+.sum-title{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+.sum-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--b)}
+.sum-row:last-child{border-bottom:none;padding-bottom:0}
+.sum-ico{font-size:14px;flex-shrink:0;margin-top:1px}
+.sum-lbl{font-size:11px;color:var(--m);margin-bottom:2px}
+.sum-val{font-size:13px;font-weight:600;color:var(--t)}
+.eta-wrap{display:inline-flex;align-items:center;gap:16px;background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.18);border-radius:var(--r3);padding:clamp(14px,2.5vw,22px) clamp(22px,4vw,36px);margin-bottom:24px}
+.eta-n{font-family:'Unbounded',sans-serif;font-size:clamp(36px,8vw,56px);font-weight:900;color:var(--ok)}
+.eta-r{text-align:left}
+.eta-lbl{font-size:11px;color:var(--m);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.eta-u{font-size:clamp(14px,2vw,18px);font-weight:600;color:var(--t)}
+.suc-call{color:var(--a);font-size:clamp(13px,1.8vw,15px);font-weight:700;text-decoration:none}
+.suc-call:hover{text-decoration:underline}
+
+/* FOOTER */
+footer{background:var(--s1);border-top:1px solid var(--b);padding:40px clamp(16px,5vw,80px);text-align:center}
+.ft-logo{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;margin-bottom:12px}
+.ft-brand{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;background:linear-gradient(90deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ft-sub{font-size:12px;color:var(--m)}
+
+/* ANIM */
+@keyframes fadeU{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideD{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:shake .35s ease;border-color:rgba(255,79,106,.65)!important;box-shadow:0 0 0 3px rgba(255,79,106,.12)!important}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- SUCCESS -->
+<div id="success">
+  <div class="suc-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <h2 class="suc-h">Заявка принята!</h2>
+  <p class="suc-p">Наш мастер уже видит вашу заявку и скоро позвонит для уточнения деталей.</p>
+  <div class="suc-summary">
+    <div class="sum-title">Детали заявки</div>
+    <div class="sum-row"><div class="sum-ico">👤</div><div><div class="sum-lbl">Имя</div><div class="sum-val" id="s-name">—</div></div></div>
+    <div class="sum-row"><div class="sum-ico">📞</div><div><div class="sum-lbl">Телефон</div><div class="sum-val" id="s-phone">—</div></div></div>
+    <div class="sum-row"><div class="sum-ico">📍</div><div><div class="sum-lbl">Адрес</div><div class="sum-val" id="s-addr">—</div></div></div>
+    <div class="sum-row"><div class="sum-ico">🔧</div><div><div class="sum-lbl">Услуга</div><div class="sum-val" id="s-svc">—</div></div></div>
+    <div class="sum-row"><div class="sum-ico">💰</div><div><div class="sum-lbl">Примерная стоимость</div><div class="sum-val" id="s-price" style="color:var(--a)">—</div></div></div>
+  </div>
+  <div class="eta-wrap"><div class="eta-n">30</div><div class="eta-r"><div class="eta-lbl">Ожидайте мастера</div><div class="eta-u">минут</div></div></div>
+  <a class="suc-call" href="tel:+998710000000">Вопросы? → +998 71 000 00 00</a>
+</div>
+
+<div class="page" id="main-page">
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="nav-logo" href="#">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+    <span class="nav-brand">АкваМастер</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Услуги</a>
+    <a href="#masters">Мастера</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#order">Заявка</a>
+  </div>
+  <div class="nav-pill"><span class="ndot"></span>Работаем 24/7</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="sec-eyebrow"><span class="sec-dot"></span>Ташкент и область</div>
+      <h1 class="hero-h">Сантехник<br>у вас дома<br><span class="g">за 30 минут</span></h1>
+      <p class="hero-p">Профессиональный ремонт, замена и монтаж любой сантехники. Работаем без выходных — приедем в любое время суток.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#order">Оставить заявку <span>→</span></a>
+        <a class="btn-secondary" href="tel:+998710000000">📞 Позвонить</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">4800+</span><span class="hstat-l">заявок выполнено</span></div>
+        <div class="hstat"><span class="hstat-n">4.9★</span><span class="hstat-l">средний рейтинг</span></div>
+        <div class="hstat"><span class="hstat-n">8 лет</span><span class="hstat-l">на рынке</span></div>
+        <div class="hstat"><span class="hstat-n">24/7</span><span class="hstat-l">без выходных</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-map-mock">
+            <svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="110" fill="#0a1628"/>
+              <g stroke="#152238" stroke-width="6" fill="none"><line x1="0" y1="37" x2="300" y2="37"/><line x1="0" y1="74" x2="300" y2="74"/><line x1="75" y1="0" x2="75" y2="110"/><line x1="162" y1="0" x2="162" y2="110"/><line x1="240" y1="0" x2="240" y2="110"/></g>
+              <g stroke="#1b3050" stroke-width="10" fill="none"><line x1="0" y1="55" x2="300" y2="55"/><line x1="150" y1="0" x2="150" y2="110"/></g>
+              <g fill="#0c1e36"><rect x="5" y="5" width="63" height="25" rx="3"/><rect x="83" y="5" width="72" height="25" rx="3"/><rect x="168" y="5" width="66" height="25" rx="3"/><rect x="248" y="5" width="47" height="25" rx="3"/><rect x="5" y="43" width="63" height="25" rx="3"/><rect x="168" y="43" width="66" height="25" rx="3"/><rect x="248" y="43" width="47" height="25" rx="3"/><rect x="5" y="80" width="63" height="25" rx="3"/><rect x="83" y="80" width="72" height="25" rx="3"/><rect x="168" y="80" width="66" height="25" rx="3"/></g>
+              <line x1="0" y1="55" x2="300" y2="55" stroke="rgba(0,200,255,.06)" stroke-width="10"/>
+              <line x1="150" y1="0" x2="150" y2="110" stroke="rgba(0,200,255,.06)" stroke-width="10"/>
+            </svg>
+            <div class="phone-pin">
+              <svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">
+                <defs><radialGradient id="pg2" cx="50%" cy="40%"><stop offset="0%" stop-color="#00c8ff"/><stop offset="100%" stop-color="#0055dd"/></radialGradient></defs>
+                <ellipse cx="12" cy="30" rx="6" ry="2" fill="rgba(0,0,0,.3)"/>
+                <path d="M12 0C7.03 0 3 4.03 3 9c0 7 9 20 9 20s9-13 9-20C21 4.03 16.97 0 12 0z" fill="url(#pg2)"/>
+                <circle cx="12" cy="9" r="4" fill="rgba(255,255,255,.9)"/>
+                <circle cx="12" cy="9" r="2" fill="#0077ff"/>
+              </svg>
+            </div>
+          </div>
+          <div class="phone-card">
+            <div class="pc-label">Новая заявка</div>
+            <div class="pc-row"><div class="pc-ico">👤</div><div class="pc-val">Алишер М.</div></div>
+            <div class="pc-row"><div class="pc-ico">📍</div><div class="pc-val">ул. Навои, д. 14</div></div>
+            <div class="pc-row"><div class="pc-ico">🔧</div><div class="pc-val">Течёт труба</div></div>
+            <div class="pc-status"><span class="pc-status-dot"></span>Мастер едет · 18 мин</div>
+          </div>
+          <div class="phone-btn">✓ Подтверждено</div>
+        </div>
+        <div class="phone-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-wrap">
+    <div class="sec-eyebrow"><span class="sec-dot"></span>Что мы делаем</div>
+    <h2 class="sec-title">Услуги <span class="g">сантехника</span></h2>
+    <p class="sec-sub">Выберите нужную услугу — цена рассчитается автоматически в калькуляторе ниже.</p>
+    <div class="services-grid">
+      <div class="svc-item" data-base="80000" data-name="Течёт труба" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">💧</span><div class="svc-nm">Течёт труба</div><div class="svc-ds">Аварийный ремонт, замена участка трубы</div>
+        <span class="svc-price">от 80 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="60000" data-name="Унитаз" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🚽</span><div class="svc-nm">Унитаз</div><div class="svc-ds">Ремонт бачка, замена унитаза, устранение течи</div>
+        <span class="svc-price">от 60 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="50000" data-name="Кран / смеситель" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🔧</span><div class="svc-nm">Кран / смеситель</div><div class="svc-ds">Замена картриджа, установка нового смесителя</div>
+        <span class="svc-price">от 50 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="70000" data-name="Душ / ванна" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🚿</span><div class="svc-nm">Душ / ванна</div><div class="svc-ds">Монтаж, демонтаж, замена слива и перелива</div>
+        <span class="svc-price">от 70 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="120000" data-name="Водонагреватель" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🌡️</span><div class="svc-nm">Водонагреватель</div><div class="svc-ds">Установка бойлера, замена ТЭНа, чистка</div>
+        <span class="svc-price">от 120 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="90000" data-name="Засор / канализация" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🌀</span><div class="svc-nm">Засор / слив</div><div class="svc-ds">Прочистка труб, устранение засора любой сложности</div>
+        <span class="svc-price">от 90 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="40000" data-name="Давление воды" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">📊</span><div class="svc-nm">Давление воды</div><div class="svc-ds">Диагностика, установка редуктора давления</div>
+        <span class="svc-price">от 40 000 сум</span>
+      </div>
+      <div class="svc-item" data-base="150000" data-name="Разводка труб" onclick="selectSvc(this)">
+        <div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <span class="svc-em">🏗️</span><div class="svc-nm">Разводка труб</div><div class="svc-ds">Полная разводка водоснабжения и канализации</div>
+        <span class="svc-price">от 150 000 сум</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="sec-eyebrow"><span class="sec-dot"></span>Сколько стоит?</div>
+  <h2 class="sec-title">Калькулятор <span class="g">стоимости</span></h2>
+  <p class="sec-sub" style="margin-bottom:clamp(28px,4vw,48px)">Выберите услугу, срочность и дополнительные опции — получите мгновенную оценку.</p>
+  <div class="calc-wrap">
+    <div class="calc-left">
+      <div class="calc-section-title">Срочность выезда</div>
+      <div class="urgency-btns">
+        <button class="urg-btn active" data-mult="1" onclick="setUrgency(this)">Обычный · 2–3 ч</button>
+        <button class="urg-btn" data-mult="1.3" onclick="setUrgency(this)">Срочный · 1 ч (+30%)</button>
+        <button class="urg-btn" data-mult="1.6" onclick="setUrgency(this)">Экстренный · 30 мин (+60%)</button>
+      </div>
+      <div class="calc-section-title" style="margin-top:20px">Дополнительно</div>
+      <div class="extras-grid">
+        <div class="extra-toggle" data-price="30000" onclick="toggleExtra(this)">
+          <div class="extra-cb"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <div class="extra-label">Материалы включены</div>
+        </div>
+        <div class="extra-toggle" data-price="20000" onclick="toggleExtra(this)">
+          <div class="extra-cb"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <div class="extra-label">Демонтаж старого</div>
+        </div>
+        <div class="extra-toggle" data-price="15000" onclick="toggleExtra(this)">
+          <div class="extra-cb"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <div class="extra-label">Вывоз мусора</div>
+        </div>
+        <div class="extra-toggle" data-price="25000" onclick="toggleExtra(this)">
+          <div class="extra-cb"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <div class="extra-label">Фото отчёт</div>
+        </div>
+      </div>
+    </div>
+    <div class="calc-right">
+      <div class="price-display">
+        <div class="price-from">Примерная стоимость</div>
+        <div class="price-amount" id="calc-total">80 000</div>
+        <div class="price-unit">сум</div>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-breakdown">
+        <div class="pb-row"><span class="pb-label">Услуга</span><span class="pb-val accent" id="pb-svc">Не выбрана</span></div>
+        <div class="pb-row"><span class="pb-label">Базовая цена</span><span class="pb-val" id="pb-base">—</span></div>
+        <div class="pb-row"><span class="pb-label">Срочность</span><span class="pb-val" id="pb-urg">×1.0</span></div>
+        <div class="pb-row"><span class="pb-label">Доп. услуги</span><span class="pb-val" id="pb-extras">+0</span></div>
+        <div class="pb-row" style="border-top:1px solid var(--b);padding-top:10px;margin-top:4px"><span class="pb-label" style="font-weight:700;color:var(--t)">Итого от</span><span class="pb-val green" id="pb-total">80 000 сум</span></div>
+      </div>
+      <a class="btn-primary" href="#order" style="width:100%;justify-content:center;margin-top:4px" onclick="scrollToOrder()">Оформить заявку →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section id="masters" style="background:var(--s1);border-top:1px solid var(--b);border-bottom:1px solid var(--b)">
+  <div class="masters-wrap" style="max-width:1200px;margin:0 auto">
+    <div class="sec-eyebrow"><span class="sec-dot"></span>Наша команда</div>
+    <h2 class="sec-title">Мастера <span class="g">с опытом</span></h2>
+    <p class="sec-sub">Все специалисты прошли проверку и имеют подтверждённую квалификацию.</p>
+    <div class="masters-grid">
+      <div class="master-card">
+        <div class="master-badge">Топ мастер</div>
+        <div class="master-avatar" style="background:linear-gradient(135deg,#0077ff,#00c8ff)">А</div>
+        <div class="master-name">Акбар Рашидов</div>
+        <div class="master-spec">Трубопроводные системы</div>
+        <div class="master-rating"><span class="stars">★★★★★</span><span class="rating-num">4.97</span></div>
+        <div class="master-stats">
+          <div class="mstat"><div class="mstat-n">847</div><div class="mstat-l">заявок</div></div>
+          <div class="mstat"><div class="mstat-n">11 лет</div><div class="mstat-l">опыта</div></div>
+        </div>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar" style="background:linear-gradient(135deg,#00a86b,#00e5a0)">Д</div>
+        <div class="master-name">Дилшод Каримов</div>
+        <div class="master-spec">Водонагреватели и бойлеры</div>
+        <div class="master-rating"><span class="stars">★★★★★</span><span class="rating-num">4.93</span></div>
+        <div class="master-stats">
+          <div class="mstat"><div class="mstat-n">632</div><div class="mstat-l">заявок</div></div>
+          <div class="mstat"><div class="mstat-n">8 лет</div><div class="mstat-l">опыта</div></div>
+        </div>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar" style="background:linear-gradient(135deg,#7c3aed,#c084fc)">Ш</div>
+        <div class="master-name">Шахзод Юсупов</div>
+        <div class="master-spec">Сантехника и канализация</div>
+        <div class="master-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.85</span></div>
+        <div class="master-stats">
+          <div class="mstat"><div class="mstat-n">519</div><div class="mstat-l">заявок</div></div>
+          <div class="mstat"><div class="mstat-n">6 лет</div><div class="mstat-l">опыта</div></div>
+        </div>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar" style="background:linear-gradient(135deg,#ea580c,#fbbf24)">Б</div>
+        <div class="master-name">Бахтиёр Содиков</div>
+        <div class="master-spec">Монтаж и разводка труб</div>
+        <div class="master-rating"><span class="stars">★★★★★</span><span class="rating-num">4.91</span></div>
+        <div class="master-stats">
+          <div class="mstat"><div class="mstat-n">403</div><div class="mstat-l">заявок</div></div>
+          <div class="mstat"><div class="mstat-n">7 лет</div><div class="mstat-l">опыта</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-wrap">
+    <div class="sec-eyebrow"><span class="sec-dot"></span>Что говорят клиенты</div>
+    <h2 class="sec-title">Отзывы <span class="g">реальных клиентов</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0077ff,#00c8ff);color:#fff">З</div>
+          <div><div class="review-name">Зулайхо Мирзаева</div><div class="review-date">2 дня назад</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Мастер приехал через 25 минут после звонка! Быстро нашёл проблему с краном и починил. Очень доволен качеством работы и адекватными ценами.</div>
+        <div class="review-svc">🔧 Кран / смеситель</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff">Р</div>
+          <div><div class="review-name">Равшан Хасанов</div><div class="review-date">5 дней назад</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Отличный сервис! Засор в ванной устранили буквально за 20 минут. Мастер Акбар — профессионал своего дела, всё объяснил и показал.</div>
+        <div class="review-svc">🌀 Засор / слив</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#00a86b,#00e5a0);color:#fff">Н</div>
+          <div><div class="review-name">Нилуфар Каланова</div><div class="review-date">1 неделю назад</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Устанавливали бойлер — всё сделано аккуратно, после работы убрали за собой. Дали гарантию на год. Уже рекомендовала соседям!</div>
+        <div class="review-svc">🌡️ Водонагреватель</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#ea580c,#fbbf24);color:#fff">О</div>
+          <div><div class="review-name">Отабек Джураев</div><div class="review-date">2 недели назад</div></div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">Вызвал срочно — труба лопнула ночью. Приехали через 40 минут, перекрыли воду и устранили аварию. Без этих ребят не знаю что бы делал.</div>
+        <div class="review-svc">💧 Течёт труба</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0077ff,#7c3aed);color:#fff">С</div>
+          <div><div class="review-name">Саида Умарова</div><div class="review-date">3 недели назад</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Менял унитаз и раковину — сделали всё в один день. Мастер работал аккуратно, плитку не повредил. Цена соответствует качеству.</div>
+        <div class="review-svc">🚽 Унитаз</div>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0f766e,#5eead4);color:#fff">Ж</div>
+          <div><div class="review-name">Жамшид Норматов</div><div class="review-date">1 месяц назад</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Полная разводка труб в новой квартире. Работа заняла 2 дня, всё идеально. Документы и договор оформили, гарантия на 1 год. Рекомендую!</div>
+        <div class="review-svc">🏗️ Разводка труб</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="sec-eyebrow"><span class="sec-dot"></span>Вызов мастера</div>
+  <h2 class="sec-title">Оставить <span class="g">заявку</span></h2>
+  <p class="sec-sub" style="margin-bottom:clamp(28px,4vw,48px)">Заполните форму — мастер позвонит в течение 5 минут.</p>
+  <div class="order-wrap">
+
+    <!-- FORM -->
+    <div class="order-form">
+      <div class="form-card">
+        <div class="card-hd">Ваши данные</div>
+        <div class="field">
+          <label class="fl">Имя</label>
+          <div class="iw"><input type="text" id="f-name" class="fi" placeholder="Как вас зовут?"><svg class="iico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        </div>
+        <div class="field">
+          <label class="fl">Телефон</label>
+          <div class="iw"><input type="tel" id="f-phone" class="fi" placeholder="+998 XX XXX XX XX"><svg class="iico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.11 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56A16 16 0 0 0 16 16.61l.72-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="card-hd">Адрес выезда</div>
+        <div class="map-wrap">
+          <div id="ymap2"></div>
+          <div class="map-over"></div>
+          <div class="map-ld" id="map-ld"><div class="spin"></div><div class="map-ld-t">Загружаем карту...</div></div>
+          <div class="map-hint-tag" id="map-hint">
+            <span class="ndot" style="background:var(--a)"></span>
+            Нажмите на карту — адрес заполнится сам
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="iw"><input type="text" id="f-addr" class="fi" placeholder="Или введите адрес вручную"><svg class="iico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="addr-ok" id="addr-ok"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg><span id="addr-ok-txt">Адрес определён</span></div>
+        </div>
+      </div>
+
+      <div class="form-card" id="svc-form-card">
+        <div class="card-hd">Что нужно сделать?</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px" id="form-svc-grid">
+          <button class="svc-item" style="padding:14px" data-base="80000" data-name="Течёт труба" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">💧</span><div class="svc-nm" style="font-size:12px">Течёт труба</div></button>
+          <button class="svc-item" style="padding:14px" data-base="60000" data-name="Унитаз" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">🚽</span><div class="svc-nm" style="font-size:12px">Унитаз</div></button>
+          <button class="svc-item" style="padding:14px" data-base="50000" data-name="Кран/смеситель" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">🔧</span><div class="svc-nm" style="font-size:12px">Кран/смеситель</div></button>
+          <button class="svc-item" style="padding:14px" data-base="70000" data-name="Душ/ванна" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">🚿</span><div class="svc-nm" style="font-size:12px">Душ/ванна</div></button>
+          <button class="svc-item" style="padding:14px" data-base="120000" data-name="Водонагреватель" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">🌡️</span><div class="svc-nm" style="font-size:12px">Водонагреватель</div></button>
+          <button class="svc-item" style="padding:14px" data-base="90000" data-name="Засор/слив" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">🌀</span><div class="svc-nm" style="font-size:12px">Засор/слив</div></button>
+          <button class="svc-item" style="padding:14px" data-base="40000" data-name="Давление воды" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">📊</span><div class="svc-nm" style="font-size:12px">Давление воды</div></button>
+          <button class="svc-item" style="padding:14px" data-base="0" data-name="Другое" onclick="selectFormSvc(this)"><div class="svc-ck"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><span class="svc-em" style="font-size:20px">✏️</span><div class="svc-nm" style="font-size:12px">Другое</div></button>
+        </div>
+        <div class="fta-wrap" id="fta-wrap"><textarea class="fta" id="f-other" placeholder="Опишите проблему подробнее..."></textarea></div>
+      </div>
+
+      <button class="sub-btn" onclick="submitForm()">
+        <div class="sbi"><span>Отправить заявку</span><span class="sbar">→</span></div>
+      </button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="order-sidebar">
+      <div class="sidebar-card">
+        <div class="card-hd" style="margin-bottom:16px">Прогресс заполнения</div>
+        <div class="progress-steps">
+          <div class="pstep"><div class="pnum act" id="p1">1</div><span class="plbl">Данные</span><div class="pline act" id="pl1"></div></div>
+          <div class="pstep"><div class="pnum" id="p2">2</div><span class="plbl">Адрес</span><div class="pline" id="pl2"></div></div>
+          <div class="pstep"><div class="pnum" id="p3">3</div><span class="plbl">Услуга</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="card-hd">Ваш расчёт</div>
+        <div style="text-align:center;padding:16px 0">
+          <div style="font-size:11px;color:var(--m);margin-bottom:4px">Итого от</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:32px;font-weight:900;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="side-price">—</div>
+          <div style="font-size:12px;color:var(--m)" id="side-svc-name">Услуга не выбрана</div>
+        </div>
+      </div>
+
+      <a class="hotline-box" href="tel:+998710000000">
+        <div class="hl2-l">
+          <div class="hl2-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.11 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56A16 16 0 0 0 16 16.61l.72-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="hl2-tag">Диспетчер 24/7</div><div class="hl2-num">+998 71 000 00 00</div></div>
+        </div>
+        <button class="hl2-btn" onclick="event.preventDefault();window.location.href='tel:+998710000000'">Звонок</button>
+      </a>
+
+      <div class="sidebar-card" style="padding:20px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">⚡</span><div><div style="font-size:12px;font-weight:600">Быстрый выезд</div><div style="font-size:11px;color:var(--m)">Мастер за 30–60 мин</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">🛡️</span><div><div style="font-size:12px;font-weight:600">Гарантия 1 год</div><div style="font-size:11px;color:var(--m)">На все виды работ</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">💳</span><div><div style="font-size:12px;font-weight:600">Любая оплата</div><div style="font-size:11px;color:var(--m)">Наличные, карта, перевод</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">📋</span><div><div style="font-size:12px;font-weight:600">Официальный договор</div><div style="font-size:11px;color:var(--m)">Акт выполненных работ</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="ft-logo" href="#">
+    <div class="nav-icon"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+    <span class="ft-brand">АкваМастер</span>
+  </a>
+  <div class="ft-sub">© 2025 АкваМастер · Ташкент · Работаем 24/7 · +998 71 000 00 00</div>
+</footer>
+
+</div><!-- /main-page -->
+
+<script>
+// ── CALCULATOR STATE ──────────────────────
+let calcBase = 80000, calcMult = 1, calcExtras = 0;
+let selectedSvcName = 'Течёт труба';
+
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU') }
+
+function updateCalc(){
+  const total = Math.round(calcBase * calcMult) + calcExtras;
+  document.getElementById('calc-total').textContent = fmt(total);
+  document.getElementById('pb-svc').textContent = selectedSvcName;
+  document.getElementById('pb-base').textContent = fmt(calcBase) + ' сум';
+  document.getElementById('pb-urg').textContent = '×' + calcMult.toFixed(1);
+  document.getElementById('pb-extras').textContent = '+' + fmt(calcExtras);
+  document.getElementById('pb-total').textContent = fmt(total) + ' сум';
+  // sync sidebar
+  document.getElementById('side-price').textContent = fmt(total) + ' сум';
+  document.getElementById('side-svc-name').textContent = selectedSvcName;
+  // sync success price
+  window._calcPrice = fmt(total) + ' сум';
+}
+
+function selectSvc(el){
+  document.querySelectorAll('#services .svc-item').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  calcBase = parseInt(el.dataset.base)||0;
+  selectedSvcName = el.dataset.name;
+  updateCalc();
+  // scroll to calc
+  document.getElementById('calculator').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function setUrgency(el){
+  document.querySelectorAll('.urg-btn').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+  calcMult = parseFloat(el.dataset.mult);
+  updateCalc();
+}
+
+function toggleExtra(el){
+  el.classList.toggle('on');
+  calcExtras = Array.from(document.querySelectorAll('.extra-toggle.on'))
+    .reduce((s,e)=>s+parseInt(e.dataset.price||0),0);
+  updateCalc();
+}
+
+updateCalc();
+
+function scrollToOrder(){ document.getElementById('order').scrollIntoView({behavior:'smooth'}); }
+
+// ── FORM SERVICES ────────────────────────
+let formSvc = null;
+
+function selectFormSvc(el){
+  document.querySelectorAll('#form-svc-grid .svc-item').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  formSvc = el.dataset.name;
+  // update calc with same service
+  calcBase = parseInt(el.dataset.base)||0;
+  selectedSvcName = formSvc;
+  updateCalc();
+  // show textarea if "Другое"
+  const fw = document.getElementById('fta-wrap');
+  formSvc === 'Другое' ? fw.classList.add('show') : fw.classList.remove('show');
+  setStep(3);
+}
+
+// ── YANDEX MAP ────────────────────────────
+let ymap2, pm2, pickedAddr='', pickedCoords2=null;
+
+ymaps.ready(function(){
+  ymap2 = new ymaps.Map('ymap2',{center:[41.2995,69.2401],zoom:12,controls:['zoomControl','geolocationControl']},{suppressMapOpenBlock:true});
+  setTimeout(()=>{ document.getElementById('map-ld').classList.add('gone'); },900);
+
+  ymap2.events.add('click',function(e){
+    const c=e.get('coords'); pickedCoords2=c; dropPin(c,true);
+  });
+
+  ymaps.geolocation.get({provider:'auto',mapStateAutoApply:false}).then(function(r){
+    const c=r.geoObjects.position;
+    if(c) ymap2.setCenter(c,14,{duration:600});
+  });
+});
+
+function dropPin(coords, geocode){
+  if(pm2) ymap2.geoObjects.remove(pm2);
+  pm2 = new ymaps.Placemark(coords,{},{
+    iconLayout:'default#image',
+    iconImageHref:'data:image/svg+xml;base64,'+btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="0 0 40 52"><defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0%" stop-color="#00c8ff"/><stop offset="100%" stop-color="#0055dd"/></radialGradient></defs><ellipse cx="20" cy="50" rx="10" ry="3" fill="rgba(0,0,0,0.3)"/><path d="M20 0C11.16 0 4 7.16 4 16c0 12 16 34 16 34s16-22 16-34C36 7.16 28.84 0 20 0z" fill="url(#g)"/><circle cx="20" cy="16" r="7" fill="rgba(255,255,255,0.9)"/><circle cx="20" cy="16" r="3.5" fill="#0077ff"/></svg>`),
+    iconImageSize:[40,52],iconImageOffset:[-20,-52]
+  });
+  ymap2.geoObjects.add(pm2);
+  document.getElementById('map-hint').classList.add('gone');
+  if(geocode){
+    ymaps.geocode(coords,{results:1}).then(function(res){
+      const obj=res.geoObjects.get(0);
+      if(obj){
+        const a=obj.getAddressLine(); pickedAddr=a;
+        document.getElementById('f-addr').value=a;
+        showAddrOk(a); setStep(2);
+      }
+    });
+  }
+}
+
+function showAddrOk(a){
+  document.getElementById('addr-ok-txt').textContent=a;
+  document.getElementById('addr-ok').classList.add('show');
+}
+
+document.getElementById('f-addr').addEventListener('change',function(){
+  const v=this.value.trim(); if(!v||!ymap2) return;
+  ymaps.geocode('Узбекистан, '+v,{results:1}).then(function(res){
+    const obj=res.geoObjects.get(0);
+    if(obj){
+      const c=obj.geometry.getCoordinates(); pickedAddr=obj.getAddressLine(); pickedCoords2=c;
+      ymap2.setCenter(c,15,{duration:500}); dropPin(c,false); showAddrOk(pickedAddr); setStep(2);
+    }
+  });
+});
+
+// ── STEP PROGRESS ────────────────────────
+function setStep(n){
+  ['p1','p2','p3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('act','dn');
+    if(i+1<n){el.classList.add('dn');el.textContent='✓';}
+    else if(i+1===n){el.classList.add('act');el.textContent=i+1;}
+    else{el.textContent=i+1;}
+  });
+  ['pl1','pl2'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('act','dn');
+    if(i+1<n) el.classList.add('dn');
+    else if(i+1===n) el.classList.add('act');
+  });
+}
+
+document.getElementById('f-name').addEventListener('input',function(){
+  if(this.value.trim()) setStep(2);
+});
+
+// ── SUBMIT ───────────────────────────────
+function submitForm(){
+  const name=document.getElementById('f-name');
+  const phone=document.getElementById('f-phone');
+  const addr=document.getElementById('f-addr');
+  const svcCard=document.getElementById('svc-form-card');
+  let ok=true;
+  [name,phone,addr].forEach(el=>{
+    if(!el.value.trim()){shake(el);ok=false;}
+  });
+  if(!formSvc){
+    svcCard.style.borderColor='rgba(255,79,106,.5)';
+    svcCard.style.boxShadow='0 0 0 3px rgba(255,79,106,.1)';
+    setTimeout(()=>{svcCard.style.borderColor='';svcCard.style.boxShadow='';},1200);
+    ok=false;
+  }
+  if(!ok) return;
+  document.getElementById('s-name').textContent=name.value.trim();
+  document.getElementById('s-phone').textContent=phone.value.trim();
+  document.getElementById('s-addr').textContent=pickedAddr||addr.value.trim();
+  document.getElementById('s-svc').textContent=formSvc==='Другое'?(document.getElementById('f-other').value.trim()||'Другое'):formSvc;
+  document.getElementById('s-price').textContent=window._calcPrice||'—';
+  setStep(3);
+  setTimeout(()=>{
+    document.getElementById('main-page').style.display='none';
+    document.getElementById('success').classList.add('show');
+    window.scrollTo(0,0);
+  },300);
+}
+
+function shake(el){
+  el.classList.remove('shake'); void el.offsetWidth;
+  el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),400);
+}
+</script>
+</body>
+</html>
